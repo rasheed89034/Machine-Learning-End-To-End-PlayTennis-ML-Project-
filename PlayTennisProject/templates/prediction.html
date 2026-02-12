@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tennis Predictor</title>
+    <style>
+        :root {
+            --primary: #4facfe;
+            --secondary: #00f2fe;
+            --accent: #f093fb;
+            --bg: #f5f7fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 { color: #333; margin-bottom: 1.5rem; }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎾 Play Tennis?</h1>
+    <form action="/prediction" method="POST">
+        <div class="form-group">
+            <label>Outlook</label>
+            <select name="Outlook">
+                <option value="Sunny">Sunny</option>
+                <option value="Overcast">Overcast</option>
+                <option value="Rainy">Rainy</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Temperature</label>
+            <select name="Temperature">
+                <option value="Cool">Cool</option>
+                <option value="Mild">Mild</option>
+                <option value="Hot">Hot</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Humidity</label>
+            <select name="Humidity">
+                <option value="Normal">Normal</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Is it Windy?</label>
+            <select name="Windy">
+                <option value="False">No (False)</option>
+                <option value="True">Yes (True)</option>
+            </select>
+        </div>
+
+        <button type="submit">Predict Outcome</button>
+    </form>
+
+    {% if prediction_text %}
+    <div class="result" style="display:block; background: #e3f2fd; color: #1976d2;">
+        {{ prediction_text }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
